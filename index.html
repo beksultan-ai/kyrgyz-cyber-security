@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ky">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07111f">
+<title>KYRGYZ CYBER SECURITY</title>
+<style>
+:root{--bg:#07111f;--panel:#0d1b2d;--line:#1c3550;--text:#e8f2ff;--muted:#91a8c1;--cyan:#36d6e7;--green:#35d49a;--amber:#ffbd59}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#12304a 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:26px max(20px,calc((100% - 1120px)/2));border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.08em}.logo{width:42px;height:42px;border:1px solid var(--cyan);border-radius:13px;display:grid;place-items:center;color:var(--cyan);font-size:22px}
+small,.muted{color:var(--muted)}main{max-width:1120px;margin:32px auto;padding:0 20px}.hero{margin-bottom:26px}.eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:.16em}.hero h1{font-size:clamp(28px,5vw,46px);line-height:1.08;margin:10px 0}.hero p{max-width:720px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}.card{background:linear-gradient(145deg,#10233a,#0a1727);border:1px solid var(--line);border-radius:18px;padding:20px;min-width:0}.wide{grid-column:span 8}.side{grid-column:span 4}.third{grid-column:span 4}.card h2{font-size:17px;margin:0 0 14px}.status{display:flex;align-items:center;gap:9px;color:var(--green);font-weight:700}.dot{width:9px;height:9px;background:var(--green);border-radius:50%;box-shadow:0 0 14px var(--green)}
+input{width:100%;padding:13px 14px;border-radius:11px;border:1px solid #31506d;background:#071522;color:var(--text);font:inherit;margin:8px 0}button,.linkbtn{border:0;border-radius:11px;background:var(--cyan);color:#03202a;padding:12px 16px;font-weight:800;cursor:pointer;text-decoration:none;display:inline-block}button.secondary,.linkbtn.secondary{background:#18324b;color:var(--text);border:1px solid #31506d}.hint{font-size:12px;color:var(--muted)}
+.metric{font-size:30px;font-weight:800}.list{padding:0;list-style:none;margin:0}.list li{padding:11px 0;border-top:1px solid var(--line);display:flex;gap:10px;align-items:flex-start}.tag{font-size:11px;border:1px solid #3b5c78;color:#b8d3eb;padding:3px 8px;border-radius:20px;white-space:nowrap}.check{accent-color:var(--cyan);width:18px;height:18px;margin:3px 8px 0 0}.task{display:flex;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}.task label{flex:1}
+#result{white-space:pre-wrap;background:#071522;border:1px solid var(--line);padding:14px;border-radius:12px;margin-top:12px;color:#c9dced;min-height:55px}
+footer{max-width:1120px;margin:30px auto;padding:0 20px 35px;color:var(--muted);font-size:12px}
+@media(max-width:760px){.wide,.side,.third{grid-column:span 12}header{padding:18px 20px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">K</div><div>KYRGYZ<br>CYBER SECURITY</div></div><span class="tag">WEB SECURITY · MVP 0.1</span></header>
+<main>
+<section class="hero"><div class="eyebrow">КЫРГЫЗСТАНДАН ДҮЙНӨГӨ</div><h1>Санарип дүйнөңдү<br><span style="color:var(--cyan)">корго.</span></h1><p>Сайттардын коопсуздугун баалоого, текшерүү иштерин пландаштырууга жана табылган маселелерди көзөмөлдөөгө арналган баштапкы башкаруу панели.</p></section>
+<div class="grid">
+<section class="card wide"><div class="status"><span class="dot"></span> ПАНЕЛЬ ИШТЕП ТУРАТ</div><h2 style="margin-top:18px">Сайтты текшерүүгө даярдык</h2><p class="muted">Төмөнкү талаага өзүңүзгө таандык же текшерүүгө жазуу жүзүндө уруксат берилген сайттын дарегин киргизиңиз. Бул биринчи версия чыныгы тармактык сканер эмес.</p><input id="site" type="url" placeholder="https://example.com" autocomplete="url"><button id="prepare">Текшерүү барагын ачуу</button><div id="result">Азырынча текшерүү баштала элек.</div><p class="hint">Коопсуздук үчүн бул панель сайтка чабуул жасабайт, портторду сканерлебейт жана сырсөздөрдү текшербейт.</p></section>
+<section class="card side"><h2>Долбоордун абалы</h2><div class="metric">0.1</div><div class="muted">Алгачкы MVP версиясы</div><hr style="border:0;border-top:1px solid var(--line);margin:18px 0"><div class="metric" id="done">0/6</div><div class="muted">Аткарылган даярдык кадамдары</div></section>
+<section class="card third"><h2>Коопсуздук чек-листи</h2><div id="tasks">
+<div class="task"><input class="check" type="checkbox"><label>HTTPS иштеп жатканын текшерүү</label></div>
+<div class="task"><input class="check" type="checkbox"><label>Күчтүү, уникалдуу администратор сырсөздөрүн колдонуу</label></div>
+<div class="task"><input class="check" type="checkbox"><label>Эки факторлуу аутентификацияны күйгүзүү</label></div>
+<div class="task"><input class="check" type="checkbox"><label>Камдык көчүрмөлөрдү даярдоо</label></div>
+<div class="task"><input class="check" type="checkbox"><label>Көз каранды китепканаларды жаңыртуу</label></div>
+<div class="task"><input class="check" type="checkbox"><label>Ката жана кирүү журналдарын көзөмөлдөө</label></div>
+</div></section>
+<section class="card third"><h2>Акысыз куралдар</h2><ul class="list">
+<li><span class="tag">TLS</span><div><b>SSL Labs</b><br><a class="linkbtn secondary" href="https://www.ssllabs.com/ssltest/" target="_blank" rel="noopener">HTTPS/TLS текшерүү</a></div></li>
+<li><span class="tag">HEADERS</span><div><b>Security Headers</b><br><a class="linkbtn secondary" href="https://securityheaders.com/" target="_blank" rel="noopener">HTTP баш аттарын текшерүү</a></div></li>
+<li><span class="tag">APP</span><div><b>OWASP ZAP</b><br><a class="linkbtn secondary" href="https://www.zaproxy.org/" target="_blank" rel="noopener">Расмий сайт</a></div></li>
+<li><span class="tag">GUIDE</span><div><b>OWASP Top 10</b><br><a class="linkbtn secondary" href="https://owasp.org/www-project-top-ten/" target="_blank" rel="noopener">Коопсуздук колдонмосу</a></div></li>
+</ul></section>
+<section class="card third"><h2>Кийинки өнүгүү</h2><ul class="list">
+<li>1. Коопсуз админ кирүү жана ролдор</li><li>2. Уруксат берилген домендердин тизмеси</li><li>3. Коопсуз пассивдүү текшерүү API</li><li>4. Коркунучтар журналы жана эскертүүлөр</li><li>5. Cloudflare WAF туташтыруу (өз домени болгондо)</li>
+</ul></section>
+</div>
+</main>
+<footer>KYRGYZ CYBER SECURITY · MVP 0.1 · Бул курал коопсуздук боюнча даярдык панелинин прототиби. Натыйжалардын жоктугу сайт коопсуз дегенди билдирбейт. Текшерүүнү өз активдериңизде же так уруксат менен гана жүргүзүңүз.</footer>
+<script>
+const boxes=[...document.querySelectorAll('.check')],done=document.getElementById('done');
+function update(){done.textContent=boxes.filter(x=>x.checked).length+'/'+boxes.length}
+boxes.forEach(x=>x.addEventListener('change',update));update();
+document.getElementById('prepare').addEventListener('click',()=>{
+ const raw=document.getElementById('site').value.trim(),out=document.getElementById('result');
+ try{
+  const u=new URL(raw);
+  if(!['http:','https:'].includes(u.protocol)) throw Error();
+  if(u.username||u.password) throw Error();
+  out.textContent='Дарек формат боюнча кабыл алынды: '+u.origin+
+  '\\n\\nКийинки кадамдар:\\n1. HTTPS: '+(u.protocol==='https:'?'HTTPS колдонулууда; TLS сапатын өзүнчө текшериңиз.':'HTTPS жок — сертификат орнотуу керек.')+
+  '\\n2. HTTP коопсуздук баш аттарын Security Headers аркылуу текшериңиз.\\n3. Өзүңүзгө таандык экенин жана уруксатты ырастаңыз.\\n4. ZAP менен тестти алгач пассивдүү режимде жүргүзүңүз.\\n\\nЭскертүү: бул версия сайтка туташкан жок жана автоматтык сканер жүргүзгөн жок.';
+ }catch(e){out.textContent='Даректи https://example.com форматында туура киргизиңиз.'}
+});
+</script>
+</body></html>
